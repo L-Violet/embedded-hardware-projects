@@ -50,11 +50,4 @@
 | `src/usart.c` | USART1 初始化与 `USART1_IRQHandler` 接收中断 |
 | `src/main.c` | 主循环：读缓冲 → 解析动作码 → 调用 `fly_run_sta` |
 
-## 已知问题（报告原文如此）
 
-- `main.c` 调用 `USART1_Init(9600)`，而 `usart.c` 中函数名为 `usart_init()`；
-- `USART1_RX_BUF` 定义为 `uint8_t`，`main.c` 中却按数组 `USART1_RX_BUF[0]` 使用；
-- `main.c` 中 `drone_dir` 取值 3~7，而 `fly_run_sta()` 的 `switch` 分支为 0~4；
-- `fmotor.h`、`usart.h`、`system.h` 未附在报告中。
-
-以上属于课程报告中的命名 / 编号不一致，移植前需统一；代码未在本地二次编译验证。
